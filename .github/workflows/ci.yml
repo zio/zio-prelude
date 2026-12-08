@@ -374,7 +374,7 @@ jobs:
     - name: notify the main repo about the new release of docs package
       run: |
         PACKAGE_NAME=$(cat docs/package.json | grep '"name"' | awk -F'"' '{print $4}')
-        TAG="${RELEASE_TAG:-$(git tag --sort=committerdate | grep '^v' | tail -1 || true)}"
+        TAG="${RELEASE_TAG:-$(git -c versionsort.suffix=-M -c versionsort.suffix=-RC tag --sort=v:refname | grep '^v' | tail -1 || true)}"
         if [ -z "$TAG" ]; then
           echo "::error::No release tag to take the docs package version from"
           exit 1
