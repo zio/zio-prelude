@@ -201,7 +201,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    if: ${{ github.event_name == 'push' }}
+    if: ${{ (github.repository == 'zio/zio-prelude') && (github.event_name == 'push') }}
     steps:
     - name: Set Swap Space
       uses: pierotofy/set-swap-space@v1.0
@@ -281,7 +281,7 @@ jobs:
     continue-on-error: false
     needs:
     - ci
-    if: ${{ ((((github.event_name == 'release') && (github.event.action == 'published')) || (github.event_name == 'workflow_dispatch')) || ((github.event_name == 'push') && (github.ref == format('refs/heads/{0}', github.event.repository.default_branch)))) && (github.event.inputs.docs-only != 'true') }}
+    if: ${{ (github.repository == 'zio/zio-prelude') && (((((github.event_name == 'release') && (github.event.action == 'published')) || (github.event_name == 'workflow_dispatch')) || ((github.event_name == 'push') && (github.ref == format('refs/heads/{0}', github.event.repository.default_branch)))) && (github.event.inputs.docs-only != 'true')) }}
     steps:
     - name: Set Swap Space
       uses: pierotofy/set-swap-space@v1.0
@@ -314,7 +314,7 @@ jobs:
     continue-on-error: false
     needs:
     - release
-    if: ${{ ((!cancelled()) && (((github.event_name == 'release') && (github.event.action == 'published')) || (github.event_name == 'workflow_dispatch'))) && ((needs.release.result == 'success') || ((github.event_name == 'workflow_dispatch') && (github.event.inputs.docs-only == 'true'))) }}
+    if: ${{ (github.repository == 'zio/zio-prelude') && (((!cancelled()) && (((github.event_name == 'release') && (github.event.action == 'published')) || (github.event_name == 'workflow_dispatch'))) && ((needs.release.result == 'success') || ((github.event_name == 'workflow_dispatch') && (github.event.inputs.docs-only == 'true')))) }}
     steps:
     - name: Set Swap Space
       uses: pierotofy/set-swap-space@v1.0
@@ -347,7 +347,7 @@ jobs:
     continue-on-error: false
     needs:
     - release-docs
-    if: ${{ ((!cancelled()) && (((github.event_name == 'release') && (github.event.action == 'published')) || (github.event_name == 'workflow_dispatch'))) && (needs.release-docs.result == 'success') }}
+    if: ${{ (github.repository == 'zio/zio-prelude') && (((!cancelled()) && (((github.event_name == 'release') && (github.event.action == 'published')) || (github.event_name == 'workflow_dispatch'))) && (needs.release-docs.result == 'success')) }}
     steps:
     - name: Git Checkout
       uses: actions/checkout@v7.0.1
