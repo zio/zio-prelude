@@ -96,7 +96,11 @@ inThisBuild(
     // The build (compile + publishLocal + website) and release jobs must run on JDK 11: published
     // artifacts target JDK 11, which is only actually exercised by compiling under it.
     ciBuildJobs             := ciBuildJobs.value.map(onJava11).map(onUbuntu22),
-    ciReleaseJobs           := ciReleaseJobs.value.map(onJava11).map(onUbuntu22)
+    ciReleaseJobs           := ciReleaseJobs.value.map(onJava11).map(onUbuntu22),
+
+    // Derive the version of the draft release from the labels of the merged pull requests, as the
+    // handwritten .github/release-drafter.yml did. The plugin's default is the next patch version.
+    ciReleaseDrafterVersionTemplate := "v$RESOLVED_VERSION"
   )
 )
 
