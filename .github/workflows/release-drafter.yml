@@ -21,6 +21,6 @@ jobs:
     if: ${{ github.repository == 'zio/zio-prelude' }}
     steps:
     - name: Update Release Draft
-      uses: release-drafter/release-drafter@v7
+      uses: release-drafter/release-drafter@v8
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
