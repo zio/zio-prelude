@@ -46,6 +46,10 @@ inThisBuild(
     // "zio-scala-steward[bot]" - so both auto-approve and auto-merge silently skipped every
     // Scala Steward PR (e.g. #1714) while CI stayed green and the PR just sat blocked on review.
     ciDependencyUpdateBots  := Seq(DependencyBot.Dependabot, DependencyBot.ScalaSteward("zio-scala-steward")),
+    // Label pull requests with the modules they change. The labels must exist in the repository
+    // (`sbt ciPrintLabelCommands` prints the commands), and the organization's Actions policy must
+    // allow labeler.yml to run on `pull_request_target`.
+    ciEnableLabeler         := true,
     // The old workflow's cross-Scala `test` job only ever exercised the JVM platform; JS/Native
     // were tested separately, and only for core/experimental, via the testJS/testNative aliases
     // below (kept as the dedicated `testPlatforms` job).
