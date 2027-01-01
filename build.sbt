@@ -98,9 +98,9 @@ inThisBuild(
     ciBuildJobs             := ciBuildJobs.value.map(onJava11).map(onUbuntu22),
     ciReleaseJobs           := ciReleaseJobs.value.map(onJava11).map(onUbuntu22),
 
-    // Derive the version of the draft release from the labels of the merged pull requests, as the
-    // handwritten .github/release-drafter.yml did. The plugin's default is the next patch version.
-    ciReleaseDrafterVersionTemplate := "v$RESOLVED_VERSION"
+    // Draft the next release candidate of 1.0.0 (v1.0.0-RC50 after v1.0.0-RC49). Remove this setting
+    // when 1.0.0 itself is ready to be released.
+    ciReleaseDrafterCandidateOf := Some("1.0.0")
   )
 )
 
