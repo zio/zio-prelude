@@ -19,6 +19,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
+    if: ${{ github.repository == 'zio/zio-prelude' }}
     steps:
     - name: Label the pull request
       uses: actions/labeler@v7
