@@ -106,7 +106,8 @@ categories:
   when:
     labels:
     - skip-changelog
-change-template: '- $CHANGE_TITLE @$CHANGE_AUTHOR ($CHANGE_REFERENCE)'
+change-template: '- $CHANGE_TITLE $CHANGE_AUTHORS ($CHANGE_REFERENCE)'
+change-authors-exclude-bots: true
 template: |
   ## Changes
   $CHANGES
